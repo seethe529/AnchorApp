@@ -4,6 +4,18 @@
 const rateLimit = new Map();
 const dailyLimit = new Map();
 
+// Style rule added server-side so it applies without a new app build.
+const STYLE_RULE = 'Do not use em dashes (—) or en dashes (–). Use commas, periods, or separate sentences instead.';
+
+// Backup for when the model uses dashes anyway.
+// "2–4" becomes "2-4"; dashes between words become a comma.
+export function removeDashes(text) {
+  return text
+    .replace(/(\d)\s*[–—]\s*(\d)/g, '$1-$2')
+    .replace(/^\s*[–—]\s*/gm, '')
+    .replace(/\s*[–—]\s*/g, ', ');
+}
+
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method not allowed' });
@@ -64,7 +76,7 @@ export default async function handler(req, res) {
         // gpt-4o-mini retires Jan 14, 2027. OpenAI's recommended replacement
         // is gpt-6-luna (their smallest/cheapest current tier).
         model: 'gpt-6-luna',
-        messages,
+        messages: [{ role: 'system', content: STYLE_RULE }, ...messages],
         // Newer models reject max_tokens; they use max_completion_tokens.
         // temperature omitted: gpt-6-luna only supports the default (1).
         max_completion_tokens: Math.min(max_tokens, 800)
@@ -79,7 +91,7 @@ export default async function handler(req, res) {
     }
 
     const data = await response.json();
-    res.json({ message: data.choices[0].message.content });
+    res.json({ message: removeDashes(data.choices[0].message.content || '') });
 
   } catch (error) {
     console.error('Error:', error);
