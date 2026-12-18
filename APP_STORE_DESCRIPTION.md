@@ -95,7 +95,15 @@ Your journey to healing matters. Download Anchor today.
 
 (newest first; copy the relevant entry into App Store Connect's "What's New in This Version" field)
 
-### Version 1.3.0 (Build 109) — current
+### Version 1.3.1 (Build 111) — current
+
+**Crisis help, right when you need it** — If you mention thoughts of suicide or self-harm in AI Support, Anchor now instantly shows one-tap buttons to call 988, text the Crisis Text Line, or call 911. These appear right away, even if you're offline or have reached the daily message limit.
+
+**An updated AI companion** — AI Support now runs on a newer AI model for continued, reliable support. Responses are clearer and easier to read, and Anchor now reminds you that it's an AI, not a therapist or crisis service.
+
+Also fixed the Quick Help buttons in AI Support so they send your message with a single tap.
+
+### Version 1.3.0 (Build 109)
 
 **A refreshed, modern look** — Anchor has a cleaner, calmer new design. Navigation bars now use a soft translucent material so your content stays front and center, cards have gentler rounded corners and softer shadows, and the whole app feels more spacious and up to date with the latest iOS design.
 
