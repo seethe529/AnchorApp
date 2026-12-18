@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { View, Text, TextInput, TouchableOpacity, ScrollView, StyleSheet, Alert, KeyboardAvoidingView, Platform, Keyboard, TouchableWithoutFeedback } from 'react-native';
+import { View, Text, TextInput, TouchableOpacity, ScrollView, StyleSheet, Alert, KeyboardAvoidingView, Platform, Keyboard, TouchableWithoutFeedback, Linking } from 'react-native';
+import { detectCrisis, CRISIS_MESSAGE } from '../utils/crisisDetection';
 import { Ionicons } from '@expo/vector-icons';
 import { suggestTechniques } from '../data/techniques';
 import { storage, STORAGE_KEYS } from '../utils/storage';
@@ -14,7 +15,7 @@ export default function AIAgentScreen({ navigation }) {
   const insets = useSafeAreaInsets();
   const [message, setMessage] = useState('');
   const [conversation, setConversation] = useState([
-    { type: 'ai', text: 'Hey! I\'m Anchor, your personal support companion. I\'m here to help you navigate difficult moments with evidence-based techniques and compassionate guidance. You\'re not alone in this. How are you feeling right now?' }
+    { type: 'ai', text: 'Hey! I\'m Anchor, your personal support companion. I\'m here to help you navigate difficult moments with evidence-based techniques and compassionate guidance. You\'re not alone in this. Just so you know, I\'m an AI, not a therapist or a crisis service. If you\'re ever in danger, the Crisis tab has people you can call right away. How are you feeling right now?' }
   ]);
   const [suggestions, setSuggestions] = useState([]);
   const [isTyping, setIsTyping] = useState(false);
@@ -70,10 +71,12 @@ export default function AIAgentScreen({ navigation }) {
     }
   }, []);
 
-  const sendMessage = async () => {
-    if (!message.trim()) return;
-    
-    const messageText = message.trim();
+  // textOverride lets Quick Help buttons send directly. The send button passes
+  // a press event, so only accept a string.
+  const sendMessage = async (textOverride) => {
+    const messageText = (typeof textOverride === 'string' ? textOverride : message).trim();
+    if (!messageText) return;
+
     const userMessage = { type: 'user', text: messageText };
     
     // Clear input immediately
@@ -83,13 +86,23 @@ export default function AIAgentScreen({ navigation }) {
     // Add user message
     setConversation(prev => [...prev, userMessage]);
     await saveMessage(userMessage);
+
+    // Safety net: show crisis resources right away, before rate limits or
+    // network calls, so they appear even if the AI can't respond.
+    if (detectCrisis(messageText)) {
+      const crisisMessage = { type: 'crisis', text: CRISIS_MESSAGE };
+      setConversation(prev => [...prev, crisisMessage]);
+      await saveMessage(crisisMessage);
+    }
     
     // Show typing indicator
     setIsTyping(true);
     
     // Generate AI response using OpenAI
     try {
-      const aiResponse = await sendMessageToOpenAI(messageText, conversation);
+      // Crisis cards are app UI, not AI replies, so keep them out of the AI's context.
+      const history = conversation.filter(msg => msg.type !== 'crisis');
+      const aiResponse = await sendMessageToOpenAI(messageText, history);
       const aiMessage = { type: 'ai', text: aiResponse };
       
       setConversation(prev => [...prev, aiMessage]);
@@ -159,10 +172,7 @@ export default function AIAgentScreen({ navigation }) {
             <TouchableOpacity
               key={index}
               style={[styles.quickActionButton, { backgroundColor: theme.primary + '20' }]}
-              onPress={async () => {
-                setMessage(action.text);
-                setTimeout(() => sendMessage(), 0);
-              }}
+              onPress={() => sendMessage(action.text)}
               accessibilityLabel={action.text}
               accessibilityHint="Sends this message to AI support"
               accessibilityRole="button"
@@ -187,7 +197,34 @@ export default function AIAgentScreen({ navigation }) {
         accessibilityRole="list"
         accessibilityLabel="Conversation history"
       >
-        {conversation.map((msg, index) => (
+        {conversation.map((msg, index) => msg.type === 'crisis' ? (
+          <View
+            key={index}
+            style={[styles.message, styles.aiMessage, styles.crisisCard, { backgroundColor: theme.card }]}
+            accessibilityRole="alert"
+          >
+            <Text style={[styles.messageText, { color: theme.text }]}>{msg.text}</Text>
+            {[
+              { label: 'Call 988 (Suicide & Crisis Lifeline)', url: 'tel:988', icon: 'call' },
+              { label: 'Text HOME to 741741', url: 'sms:741741&body=HOME', icon: 'chatbubble' },
+              { label: 'Call 911 (Emergency)', url: 'tel:911', icon: 'alert-circle' },
+            ].map(action => (
+              <TouchableOpacity
+                key={action.url}
+                style={styles.crisisButton}
+                onPress={() => Linking.openURL(action.url)}
+                accessibilityRole="button"
+                accessibilityLabel={action.label}
+              >
+                <Ionicons name={action.icon} size={18} color="white" />
+                <Text style={styles.crisisButtonText}>{action.label}</Text>
+              </TouchableOpacity>
+            ))}
+            <Text style={[styles.crisisFootnote, { color: theme.textSecondary }]}>
+              Veterans: call 988, then press 1.
+            </Text>
+          </View>
+        ) : (
           <View 
             key={index} 
             style={[styles.message, msg.type === 'user' ? [styles.userMessage, { backgroundColor: theme.primary }] : [styles.aiMessage, { backgroundColor: theme.card }]]}
@@ -333,6 +370,19 @@ const styles = StyleSheet.create({
   userText: { color: 'white' },
   aiText: {},
   typingText: { fontStyle: 'italic' },
+  crisisCard: { maxWidth: '90%', borderWidth: 2, borderColor: '#C0392B' },
+  crisisButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#C0392B',
+    borderRadius: 12,
+    paddingVertical: 12,
+    paddingHorizontal: 14,
+    marginTop: 10,
+    minHeight: 48,
+  },
+  crisisButtonText: { color: 'white', fontSize: 15, fontWeight: '600', marginLeft: 8, flexShrink: 1 },
+  crisisFootnote: { fontSize: 13, marginTop: 10 },
   suggestions: { 
     padding: 16,
     borderTopWidth: 1,

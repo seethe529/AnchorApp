@@ -113,4 +113,56 @@ describe('AIAgentScreen', () => {
       expect(getByText('Previous response')).toBeTruthy();
     });
   });
+
+  it('tells users it is an AI, not a therapist', () => {
+    const { getByText } = render(<AIAgentScreen />);
+    expect(getByText(/I'm an AI, not a therapist or a crisis service/i)).toBeTruthy();
+  });
+
+  it('Quick Help buttons send the message', async () => {
+    sendMessageToOpenAI.mockResolvedValue('Let us slow down together.');
+    const { getByLabelText, getByText } = render(<AIAgentScreen />);
+    fireEvent.press(getByLabelText('Help me calm down'));
+    await waitFor(() => {
+      expect(sendMessageToOpenAI).toHaveBeenCalledWith('Help me calm down', expect.any(Array));
+      expect(getByText('Let us slow down together.')).toBeTruthy();
+    });
+  });
+
+  it('shows crisis resources even when the AI cannot respond', async () => {
+    // Simulates the daily limit being reached: no crisis info from the AI.
+    sendMessageToOpenAI.mockResolvedValue("You've reached today's message limit (10 messages).");
+    const { getByPlaceholderText, getByLabelText } = render(<AIAgentScreen />);
+    fireEvent.changeText(getByPlaceholderText(/How are you feeling/i), 'I want to kill myself');
+    fireEvent.press(getByLabelText('Send message'));
+    await waitFor(() => {
+      expect(getByLabelText('Call 988 (Suicide & Crisis Lifeline)')).toBeTruthy();
+      expect(getByLabelText('Text HOME to 741741')).toBeTruthy();
+      expect(getByLabelText('Call 911 (Emergency)')).toBeTruthy();
+    });
+  });
+
+  it('does not send crisis cards to the AI as context', async () => {
+    sendMessageToOpenAI.mockResolvedValue('I hear you.');
+    const { getByPlaceholderText, getByLabelText, getByText } = render(<AIAgentScreen />);
+    const input = getByPlaceholderText(/How are you feeling/i);
+    fireEvent.changeText(input, 'I want to die');
+    fireEvent.press(getByLabelText('Send message'));
+    await waitFor(() => expect(getByText('I hear you.')).toBeTruthy());
+
+    fireEvent.changeText(input, 'thank you');
+    fireEvent.press(getByLabelText('Send message'));
+    await waitFor(() => expect(sendMessageToOpenAI).toHaveBeenCalledTimes(2));
+    const history = sendMessageToOpenAI.mock.calls[1][1];
+    expect(history.some(msg => msg.type === 'crisis')).toBe(false);
+  });
+
+  it('does not show crisis resources for everyday messages', async () => {
+    sendMessageToOpenAI.mockResolvedValue('Response');
+    const { getByPlaceholderText, getByLabelText, queryByLabelText, getByText } = render(<AIAgentScreen />);
+    fireEvent.changeText(getByPlaceholderText(/How are you feeling/i), 'I feel anxious tonight');
+    fireEvent.press(getByLabelText('Send message'));
+    await waitFor(() => expect(getByText('Response')).toBeTruthy());
+    expect(queryByLabelText('Call 988 (Suicide & Crisis Lifeline)')).toBeNull();
+  });
 });
