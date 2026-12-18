@@ -201,6 +201,11 @@ This ensures the native files match your `app.config.js` version and prevents wa
 
 ## Troubleshooting
 
+### iOS build fails with "IPHONEOS_DEPLOYMENT_TARGET is set to 12.4 ... supported range is 15.0 to 27.1"?
+The build image is too new for the Expo SDK, not a code problem (Dec 2026, build 111).
+`"image": "latest"` moves to the newest Xcode (27) when Expo releases it, and SDK 54 isn't supported there.
+Use the image that matches the SDK in `eas.json` (`"image": "sdk-54"`). When upgrading the Expo SDK, update this alias too.
+
 ### Build still shows wrong version?
 1. Check `eas.json` has `"appVersionSource": "local"`
 2. Check `eas.json` has `"autoIncrement": false`
