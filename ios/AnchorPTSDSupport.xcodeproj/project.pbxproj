@@ -8,28 +8,28 @@
 
 /* Begin PBXBuildFile section */
 		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
-		1A858800F0B1333B0730B889 /* ExpoModulesProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA1647FA962AD9812E72815E /* ExpoModulesProvider.swift */; };
 		3E461D99554A48A4959DE609 /* SplashScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = AA286B85B6C04FC6940260E9 /* SplashScreen.storyboard */; };
-		56BED348CAD48506ABE48BD1 /* libPods-AnchorPTSDSupport.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 8053382527FB01A96907BC6D /* libPods-AnchorPTSDSupport.a */; };
-		A2AEDE9BD945F66F9A8E4E55 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = C9ABFE93A2CCAE514593AC65 /* PrivacyInfo.xcprivacy */; };
+		4FF7D289712D86AD4E2F5A41 /* ExpoModulesProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32A6818B76C14390F06A7D29 /* ExpoModulesProvider.swift */; };
+		605A485C77E5392DD16407D3 /* libPods-AnchorPTSDSupport.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 6A8230784F033C028EBCDD5E /* libPods-AnchorPTSDSupport.a */; };
 		BB2F792D24A3F905000567C9 /* Expo.plist in Resources */ = {isa = PBXBuildFile; fileRef = BB2F792C24A3F905000567C9 /* Expo.plist */; };
 		F11748422D0307B40044C1D9 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = F11748412D0307B40044C1D9 /* AppDelegate.swift */; };
+		FF70C34705F2687EE4F6A6F6 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = F2B99C4FDFBC4A56B9FB1BDD /* PrivacyInfo.xcprivacy */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		13B07F961A680F5B00A75B9A /* AnchorPTSDSupport.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = AnchorPTSDSupport.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		13B07FB51A68108700A75B9A /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Images.xcassets; path = AnchorPTSDSupport/Images.xcassets; sourceTree = "<group>"; };
 		13B07FB61A68108700A75B9A /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = Info.plist; path = AnchorPTSDSupport/Info.plist; sourceTree = "<group>"; };
-		1F634CA1958D399633FACBFC /* Pods-AnchorPTSDSupport.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-AnchorPTSDSupport.release.xcconfig"; path = "Target Support Files/Pods-AnchorPTSDSupport/Pods-AnchorPTSDSupport.release.xcconfig"; sourceTree = "<group>"; };
-		8053382527FB01A96907BC6D /* libPods-AnchorPTSDSupport.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-AnchorPTSDSupport.a"; sourceTree = BUILT_PRODUCTS_DIR; };
-		A63028C1C8250DCBD53BA494 /* Pods-AnchorPTSDSupport.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-AnchorPTSDSupport.debug.xcconfig"; path = "Target Support Files/Pods-AnchorPTSDSupport/Pods-AnchorPTSDSupport.debug.xcconfig"; sourceTree = "<group>"; };
+		32A6818B76C14390F06A7D29 /* ExpoModulesProvider.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ExpoModulesProvider.swift; path = "Pods/Target Support Files/Pods-AnchorPTSDSupport/ExpoModulesProvider.swift"; sourceTree = "<group>"; };
+		6A8230784F033C028EBCDD5E /* libPods-AnchorPTSDSupport.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-AnchorPTSDSupport.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		AA286B85B6C04FC6940260E9 /* SplashScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = SplashScreen.storyboard; path = AnchorPTSDSupport/SplashScreen.storyboard; sourceTree = "<group>"; };
+		B543554ED2C50BCDD0A67161 /* Pods-AnchorPTSDSupport.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-AnchorPTSDSupport.debug.xcconfig"; path = "Target Support Files/Pods-AnchorPTSDSupport/Pods-AnchorPTSDSupport.debug.xcconfig"; sourceTree = "<group>"; };
 		BB2F792C24A3F905000567C9 /* Expo.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = Expo.plist; sourceTree = "<group>"; };
-		C9ABFE93A2CCAE514593AC65 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; name = PrivacyInfo.xcprivacy; path = AnchorPTSDSupport/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		C8CF40BFCF76725F3768CEE0 /* Pods-AnchorPTSDSupport.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-AnchorPTSDSupport.release.xcconfig"; path = "Target Support Files/Pods-AnchorPTSDSupport/Pods-AnchorPTSDSupport.release.xcconfig"; sourceTree = "<group>"; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
 		F11748412D0307B40044C1D9 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AppDelegate.swift; path = AnchorPTSDSupport/AppDelegate.swift; sourceTree = "<group>"; };
 		F11748442D0722820044C1D9 /* AnchorPTSDSupport-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = "AnchorPTSDSupport-Bridging-Header.h"; path = "AnchorPTSDSupport/AnchorPTSDSupport-Bridging-Header.h"; sourceTree = "<group>"; };
-		FA1647FA962AD9812E72815E /* ExpoModulesProvider.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ExpoModulesProvider.swift; path = "Pods/Target Support Files/Pods-AnchorPTSDSupport/ExpoModulesProvider.swift"; sourceTree = "<group>"; };
+		F2B99C4FDFBC4A56B9FB1BDD /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; name = PrivacyInfo.xcprivacy; path = AnchorPTSDSupport/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -37,21 +37,19 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				56BED348CAD48506ABE48BD1 /* libPods-AnchorPTSDSupport.a in Frameworks */,
+				605A485C77E5392DD16407D3 /* libPods-AnchorPTSDSupport.a in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		0D9A3BFC77642A6F4188D498 /* Pods */ = {
+		0F9B763F1D215EBB8D9566F0 /* AnchorPTSDSupport */ = {
 			isa = PBXGroup;
 			children = (
-				A63028C1C8250DCBD53BA494 /* Pods-AnchorPTSDSupport.debug.xcconfig */,
-				1F634CA1958D399633FACBFC /* Pods-AnchorPTSDSupport.release.xcconfig */,
+				32A6818B76C14390F06A7D29 /* ExpoModulesProvider.swift */,
 			);
-			name = Pods;
-			path = Pods;
+			name = AnchorPTSDSupport;
 			sourceTree = "<group>";
 		};
 		13B07FAE1A68108700A75B9A /* AnchorPTSDSupport */ = {
@@ -63,26 +61,36 @@
 				13B07FB51A68108700A75B9A /* Images.xcassets */,
 				13B07FB61A68108700A75B9A /* Info.plist */,
 				AA286B85B6C04FC6940260E9 /* SplashScreen.storyboard */,
-				C9ABFE93A2CCAE514593AC65 /* PrivacyInfo.xcprivacy */,
+				F2B99C4FDFBC4A56B9FB1BDD /* PrivacyInfo.xcprivacy */,
 			);
 			name = AnchorPTSDSupport;
+			sourceTree = "<group>";
+		};
+		15B15D3D255E4E2333C3511E /* ExpoModulesProviders */ = {
+			isa = PBXGroup;
+			children = (
+				0F9B763F1D215EBB8D9566F0 /* AnchorPTSDSupport */,
+			);
+			name = ExpoModulesProviders;
 			sourceTree = "<group>";
 		};
 		2D16E6871FA4F8E400B85C8A /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
 				ED297162215061F000B7C4FE /* JavaScriptCore.framework */,
-				8053382527FB01A96907BC6D /* libPods-AnchorPTSDSupport.a */,
+				6A8230784F033C028EBCDD5E /* libPods-AnchorPTSDSupport.a */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
 		};
-		78A92DEB35CAF11C0045A0D0 /* AnchorPTSDSupport */ = {
+		75A4516590221E980497BEF1 /* Pods */ = {
 			isa = PBXGroup;
 			children = (
-				FA1647FA962AD9812E72815E /* ExpoModulesProvider.swift */,
+				B543554ED2C50BCDD0A67161 /* Pods-AnchorPTSDSupport.debug.xcconfig */,
+				C8CF40BFCF76725F3768CEE0 /* Pods-AnchorPTSDSupport.release.xcconfig */,
 			);
-			name = AnchorPTSDSupport;
+			name = Pods;
+			path = Pods;
 			sourceTree = "<group>";
 		};
 		832341AE1AAA6A7D00B99B32 /* Libraries */ = {
@@ -99,8 +107,8 @@
 				832341AE1AAA6A7D00B99B32 /* Libraries */,
 				83CBBA001A601CBA00E9B192 /* Products */,
 				2D16E6871FA4F8E400B85C8A /* Frameworks */,
-				0D9A3BFC77642A6F4188D498 /* Pods */,
-				B3A680C93D2A7E3999F83226 /* ExpoModulesProviders */,
+				75A4516590221E980497BEF1 /* Pods */,
+				15B15D3D255E4E2333C3511E /* ExpoModulesProviders */,
 			);
 			indentWidth = 2;
 			sourceTree = "<group>";
@@ -113,14 +121,6 @@
 				13B07F961A680F5B00A75B9A /* AnchorPTSDSupport.app */,
 			);
 			name = Products;
-			sourceTree = "<group>";
-		};
-		B3A680C93D2A7E3999F83226 /* ExpoModulesProviders */ = {
-			isa = PBXGroup;
-			children = (
-				78A92DEB35CAF11C0045A0D0 /* AnchorPTSDSupport */,
-			);
-			name = ExpoModulesProviders;
 			sourceTree = "<group>";
 		};
 		BB2F792B24A3F905000567C9 /* Supporting */ = {
@@ -140,13 +140,13 @@
 			buildConfigurationList = 13B07F931A680F5B00A75B9A /* Build configuration list for PBXNativeTarget "AnchorPTSDSupport" */;
 			buildPhases = (
 				08A4A3CD28434E44B6B9DE2E /* [CP] Check Pods Manifest.lock */,
-				276098DCDF9D24F67713408E /* [Expo] Configure project */,
+				264ED88CECF8B54BDF0C7E9D /* [Expo] Configure project */,
 				13B07F871A680F5B00A75B9A /* Sources */,
 				13B07F8C1A680F5B00A75B9A /* Frameworks */,
 				13B07F8E1A680F5B00A75B9A /* Resources */,
 				00DD1BFF1BD5951E006B06BC /* Bundle React Native code and images */,
 				800E24972A6A228C8D4807E9 /* [CP] Copy Pods Resources */,
-				B02218BE47F68FE6AB81164D /* [CP] Embed Pods Frameworks */,
+				58BE3D3EBFFA9A1D995E3925 /* [CP] Embed Pods Frameworks */,
 			);
 			buildRules = (
 			);
@@ -196,7 +196,7 @@
 				BB2F792D24A3F905000567C9 /* Expo.plist in Resources */,
 				13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */,
 				3E461D99554A48A4959DE609 /* SplashScreen.storyboard in Resources */,
-				A2AEDE9BD945F66F9A8E4E55 /* PrivacyInfo.xcprivacy in Resources */,
+				FF70C34705F2687EE4F6A6F6 /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -242,7 +242,7 @@
 			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
 			showEnvVarsInLog = 0;
 		};
-		276098DCDF9D24F67713408E /* [Expo] Configure project */ = {
+		264ED88CECF8B54BDF0C7E9D /* [Expo] Configure project */ = {
 			isa = PBXShellScriptBuildPhase;
 			alwaysOutOfDate = 1;
 			buildActionMask = 2147483647;
@@ -265,6 +265,28 @@
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
 			shellScript = "# This script configures Expo modules and generates the modules provider file.\nbash -l -c \"./Pods/Target\\ Support\\ Files/Pods-AnchorPTSDSupport/expo-configure-project.sh\"\n";
+		};
+		58BE3D3EBFFA9A1D995E3925 /* [CP] Embed Pods Frameworks */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-AnchorPTSDSupport/Pods-AnchorPTSDSupport-frameworks.sh",
+				"${PODS_XCFRAMEWORKS_BUILD_DIR}/React-Core-prebuilt/React.framework/React",
+				"${PODS_XCFRAMEWORKS_BUILD_DIR}/ReactNativeDependencies/ReactNativeDependencies.framework/ReactNativeDependencies",
+				"${PODS_XCFRAMEWORKS_BUILD_DIR}/hermes-engine/Pre-built/hermes.framework/hermes",
+			);
+			name = "[CP] Embed Pods Frameworks";
+			outputPaths = (
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/React.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/ReactNativeDependencies.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/hermes.framework",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-AnchorPTSDSupport/Pods-AnchorPTSDSupport-frameworks.sh\"\n";
+			showEnvVarsInLog = 0;
 		};
 		800E24972A6A228C8D4807E9 /* [CP] Copy Pods Resources */ = {
 			isa = PBXShellScriptBuildPhase;
@@ -306,28 +328,6 @@
 			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-AnchorPTSDSupport/Pods-AnchorPTSDSupport-resources.sh\"\n";
 			showEnvVarsInLog = 0;
 		};
-		B02218BE47F68FE6AB81164D /* [CP] Embed Pods Frameworks */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-AnchorPTSDSupport/Pods-AnchorPTSDSupport-frameworks.sh",
-				"${PODS_XCFRAMEWORKS_BUILD_DIR}/React-Core-prebuilt/React.framework/React",
-				"${PODS_XCFRAMEWORKS_BUILD_DIR}/ReactNativeDependencies/ReactNativeDependencies.framework/ReactNativeDependencies",
-				"${PODS_XCFRAMEWORKS_BUILD_DIR}/hermes-engine/Pre-built/hermes.framework/hermes",
-			);
-			name = "[CP] Embed Pods Frameworks";
-			outputPaths = (
-				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/React.framework",
-				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/ReactNativeDependencies.framework",
-				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/hermes.framework",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-AnchorPTSDSupport/Pods-AnchorPTSDSupport-frameworks.sh\"\n";
-			showEnvVarsInLog = 0;
-		};
 /* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
@@ -336,7 +336,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				F11748422D0307B40044C1D9 /* AppDelegate.swift in Sources */,
-				1A858800F0B1333B0730B889 /* ExpoModulesProvider.swift in Sources */,
+				4FF7D289712D86AD4E2F5A41 /* ExpoModulesProvider.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -345,7 +345,7 @@
 /* Begin XCBuildConfiguration section */
 		13B07F941A680F5B00A75B9A /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = A63028C1C8250DCBD53BA494 /* Pods-AnchorPTSDSupport.debug.xcconfig */;
+			baseConfigurationReference = B543554ED2C50BCDD0A67161 /* Pods-AnchorPTSDSupport.debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
@@ -381,7 +381,7 @@
 		};
 		13B07F951A680F5B00A75B9A /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 1F634CA1958D399633FACBFC /* Pods-AnchorPTSDSupport.release.xcconfig */;
+			baseConfigurationReference = C8CF40BFCF76725F3768CEE0 /* Pods-AnchorPTSDSupport.release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
