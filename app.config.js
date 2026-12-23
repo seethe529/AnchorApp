@@ -37,7 +37,7 @@ export default {
         backgroundColor: "#2E8B57"
       },
       package: "com.anchor.ptsdsupport",
-      versionCode: 111,
+      versionCode: 112,
       permissions: [
         "NOTIFICATIONS"
       ]

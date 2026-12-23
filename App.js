@@ -61,7 +61,10 @@ const solidBarColor = (isDark) => (isDark ? '#0F1115' : '#FFFFFF');
 // through, and brand color lives in titles, icons, and controls instead.
 // One component so the top and bottom of the app can never drift apart.
 function GlassBarBackground({ isDark, reduceTransparency }) {
-  if (reduceTransparency) {
+  // Android: always solid. expo-blur doesn't actually blur on Android without
+  // an experimental option, so content showed through sharply and made tab
+  // labels hard to read. Android also has no Reduce Transparency setting.
+  if (reduceTransparency || Platform.OS === 'android') {
     return <View style={[StyleSheet.absoluteFill, { backgroundColor: solidBarColor(isDark) }]} />;
   }
   return (
