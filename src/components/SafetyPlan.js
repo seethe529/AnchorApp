@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, ScrollView, Alert, Linking, Modal, TextInput, Platform, KeyboardAvoidingView } from 'react-native';
+import { smsLink } from '../utils/smsLink';
 import { useIsFocused } from '@react-navigation/native';
 import { Ionicons } from '@expo/vector-icons';
 import { secureStorage, STORAGE_KEYS } from '../utils/storage';
@@ -416,7 +417,7 @@ export default function SafetyPlan() {
           </TouchableOpacity>
           <TouchableOpacity 
             style={[styles.emergencyButton, { backgroundColor: theme.primary }]}
-            onPress={() => Linking.openURL('sms:741741&body=HOME')}
+            onPress={() => Linking.openURL(smsLink('741741', 'HOME'))}
             accessibilityLabel="Crisis Text Line, Text HOME to 741741"
             accessibilityHint="Send a text message for crisis support"
             accessibilityRole="button"

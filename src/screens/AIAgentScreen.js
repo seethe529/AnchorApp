@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react'
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { View, Text, TextInput, TouchableOpacity, ScrollView, StyleSheet, Alert, KeyboardAvoidingView, Platform, Keyboard, TouchableWithoutFeedback, Linking } from 'react-native';
 import { detectCrisis, CRISIS_MESSAGE } from '../utils/crisisDetection';
+import { smsLink } from '../utils/smsLink';
 import { Ionicons } from '@expo/vector-icons';
 import { suggestTechniques } from '../data/techniques';
 import { storage, STORAGE_KEYS } from '../utils/storage';
@@ -206,7 +207,7 @@ export default function AIAgentScreen({ navigation }) {
             <Text style={[styles.messageText, { color: theme.text }]}>{msg.text}</Text>
             {[
               { label: 'Call 988 (Suicide & Crisis Lifeline)', url: 'tel:988', icon: 'call' },
-              { label: 'Text HOME to 741741', url: 'sms:741741&body=HOME', icon: 'chatbubble' },
+              { label: 'Text HOME to 741741', url: smsLink('741741', 'HOME'), icon: 'chatbubble' },
               { label: 'Call 911 (Emergency)', url: 'tel:911', icon: 'alert-circle' },
             ].map(action => (
               <TouchableOpacity

@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { View, Text, TouchableOpacity, ScrollView, StyleSheet, Linking, Alert, Platform } from 'react-native';
+import { smsLink } from '../utils/smsLink';
 import { Ionicons } from '@expo/vector-icons';
 import { secureStorage, STORAGE_KEYS } from '../utils/storage';
 import { useTheme, designTokens } from '../context/ThemeContext';
@@ -96,7 +97,7 @@ export default function CrisisScreen({ navigation }) {
 
   const callNumber = (resource) => {
     if (resource.isText) {
-      Linking.openURL(`sms:${resource.number}&body=HOME`);
+      Linking.openURL(smsLink(resource.number, 'HOME'));
       return;
     }
     
