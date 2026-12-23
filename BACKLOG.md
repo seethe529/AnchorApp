@@ -57,6 +57,34 @@ Prepare and release Android version of Anchor app to Google Play Store.
 
 ---
 
+## Android - Enable Code Shrinking & Obfuscation (R8)
+**Priority:** High  
+**Deadline:** February 2027 (Google Play)  
+**Estimated Effort:** 1 build + device testing  
+**Status:** 📋 TODO (after 1.3.1 ships on Android)
+
+### Description
+Google Play flagged "DEX code optimization is below our threshold" on 1.2.15 (108): Obfuscation 1%. Scores under 25% may hurt visibility and publishing on Google Play. Cause: R8 minify is off. `android/app/build.gradle` only enables it when `android.enableMinifyInReleaseBuilds` is set, and nothing sets it.
+
+### Tasks
+- [ ] `npx expo install expo-build-properties`
+- [ ] Add to `plugins` in `app.config.js` (not `android/`, because `prebuild --clean` wipes direct edits):
+  `["expo-build-properties", { android: { enableMinifyInReleaseBuilds: true, enableShrinkResourcesInReleaseBuilds: true } }]`
+- [ ] Run prebuild and confirm `android/gradle.properties` contains `android.enableMinifyInReleaseBuilds=true`
+- [ ] Build to the internal testing track and test the full app on an Android phone
+
+### Testing Focus
+R8 renames and strips code. Some libraries break and crash only in release builds. Test every screen, especially:
+- AI Support (send a message, crisis card buttons)
+- Notifications and reminders
+- Charts, PDF export, and sharing
+- Crisis tab (location lookup, call and text buttons)
+- Safety Plan
+
+If something crashes, add a keep rule in `android/app/proguard-rules.pro` via the plugin's `extraProguardRules` option.
+
+---
+
 ## Future Enhancements (v1.2+)
 
 ### Enhanced AI Conversation
